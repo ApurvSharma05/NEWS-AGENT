@@ -1,7 +1,5 @@
 # EPC News Agent
 
-[![CI](https://github.com/ApurvSharma05/NEWS-AGENT/actions/workflows/ci.yml/badge.svg)](https://github.com/ApurvSharma05/NEWS-AGENT/actions/workflows/ci.yml)
-
 Monitor 23 news feeds for engineering and construction competitors, filter relevant stories and send daily briefings to Telegram.
 
 [Setup](#setup) · [Tests](tests/)
