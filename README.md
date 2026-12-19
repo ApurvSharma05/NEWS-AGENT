@@ -1,19 +1,21 @@
-# 🏗️ EPC Competitor Intelligence Agent
+# EPC News Agent
 
-An autonomous AI-powered competitive intelligence system that monitors **23 news feeds daily (~880 articles per run)**, extracts strategic implications using **Llama 3.3 70B** via Groq, provides a **FastAPI REST backend**, and delivers actionable briefings to Telegram — built for the EPC (Engineering, Procurement & Construction) energy sector.
+[![CI](https://github.com/ApurvSharma05/NEWS-AGENT/actions/workflows/ci.yml/badge.svg)](https://github.com/ApurvSharma05/NEWS-AGENT/actions/workflows/ci.yml)
 
-![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-009688.svg?logo=fastapi&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-ready-2496ED.svg?logo=docker&logoColor=white)
-![Pytest](https://img.shields.io/badge/Pytest-30%2F30%20Passing-success.svg?logo=pytest&logoColor=white)
-![Evaluation: 100% Precision](https://img.shields.io/badge/Eval-100%25%20F1--Score-brightgreen.svg)
-![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+Monitor 23 news feeds for engineering and construction competitors, filter relevant stories and send daily briefings to Telegram.
 
----
+[Setup](#setup) · [Tests](tests/)
+
+```mermaid
+flowchart LR
+    A["News feeds"] --> B["Company filter"] --> C["LLM analysis"] --> D["Telegram"]
+```
+
+**Filter benchmark** · The [saved run](eval/results.json) classified 50 relevant and 50 irrelevant stories correctly on a [curated set](eval/golden_dataset.json). The benchmark only measures filtering on these examples. Live accuracy and briefing quality need separate evaluation.
 
 ## 🎯 What It Does
 
-This agent acts as an autonomous **Senior Strategy Analyst** for **Technip Energies NV** — it doesn't just summarize news, it extracts *strategic threats and competitive implications*:
+Illustrative briefing for an engineering, procurement and construction (EPC) analyst
 
 ```text
 ⚡ Fluor, JGC Holdings: Fluor-JGC JV awarded FEED contract for
@@ -21,7 +23,6 @@ This agent acts as an autonomous **Senior Strategy Analyst** for **Technip Energ
 💡 Implication: Solidifies the Fluor-JGC partnership's dominance in
   North American LNG, intensifying competition for Technip Energies
   in securing future large-scale LNG FEED and EPC contracts.
-🔗 Source: https://...
 ```
 
 > **Key Differentiator:** Unlike generic news scrapers, every article undergoes domain-specific filtering with boundary-protected alias matching, keyword-weighted scoring, deduplication, and LLM-powered strategic framing.
@@ -99,7 +100,7 @@ flowchart TD
 
 ---
 
-## 🚀 Quick Start
+## Setup
 
 ### 1. Prerequisites
 - **Python 3.11+**
@@ -109,8 +110,8 @@ flowchart TD
 ### 2. Installation
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/EPC-ETL.git
-cd EPC-ETL
+git clone https://github.com/ApurvSharma05/NEWS-AGENT.git
+cd NEWS-AGENT
 
 # Create & activate virtual environment
 python -m venv venv
@@ -222,7 +223,7 @@ tests/test_filter.py::test_keyword_scoring_still_matches_inflections PASSED
 ## 📁 Project Structure
 
 ```text
-EPC-ETL/
+NEWS-AGENT/
 ├── api/
 │   ├── __init__.py
 │   └── main.py                # FastAPI REST API serving layer & Pydantic schemas
@@ -268,3 +269,5 @@ EPC-ETL/
 ## 📄 License
 
 MIT License — free for educational and commercial use.
+
+[Engineering review](docs/PROJECT_REVIEW.md)
