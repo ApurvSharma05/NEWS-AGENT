@@ -88,7 +88,7 @@ flowchart TD
 | **Multi-source Ingestion** | 23 feeds (8 industry feeds + 15 Google News competitor queries), 15 s timeout on both the `requests` fetch and the `feedparser` fallback, browser headers | [`tools/fetch_rss.py`](tools/fetch_rss.py) |
 | **Boundary-Safe Matching** | Pre-compiled regex with boundary checks (`(?<!\w)...(?!\w)`) and titlecase rules | [`tools/filter_news.py`](tools/filter_news.py) |
 | **Keyword-Weighted Scoring** | 60 energy keywords with word-boundary matching (`bid` does not fire inside `forbidden`), title multiplier (1.5×), and multi-company bonuses | [`tools/filter_news.py`](tools/filter_news.py) |
-| **LLM Strategic Analysis** | Groq REST API (`llama-3.3-70b-versatile`) with JSON mode & token telemetry | [`tools/summarize_news.py`](tools/summarize_news.py) |
+| **LLM Strategic Analysis** | Groq REST API (`openai/gpt-oss-20b`) with JSON mode & token telemetry | [`tools/summarize_news.py`](tools/summarize_news.py) |
 | **Production Rate Limiting** | Groq: exponential backoff, 12 s then 36 s between 3 attempts ($12 \times 3^{n-1}$), batching, and 12 s inter-batch cooldown. Telegram: separate backoff ($2 \times 2^{n-1}$ s, or `retry_after`) | [`tools/summarize_news.py`](tools/summarize_news.py) |
 | **Persistent Deduplication** | SQLite batched query (`WHERE link IN (...)`) against delivered articles (`articles`) and every processed link (`seen_articles`); articles are saved only after a successful Telegram send, so a failed send is retried next run | [`tools/database.py`](tools/database.py) |
 | **Summary Caching** | Cached LLM responses stored in SQLite to eliminate redundant API calls | [`tools/database.py`](tools/database.py) |
